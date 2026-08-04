@@ -7,6 +7,10 @@ site-rebuild/
 # GitHub 100MB 제한 초과 파일
 *.zip
 
+# 아카이브 크롤러가 긁어간 잔재 — 실체 없는 SPA 기본 응답
+docs/.well-known/
+docs/globalconfig__t=*.json
+
 __pycache__/
 *.pyc
 .DS_Store
