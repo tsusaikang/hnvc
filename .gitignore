@@ -1,0 +1,13 @@
+# 회수 원본 — 로컬에만 보관 (904MB, 원본 해상도 사진 + 모드 zip)
+hnvc-rescue/
+
+# 중간 산출물 — docs/ 를 만들기 위한 단계, 저장소에 넣지 않는다
+site-rebuild/
+
+# GitHub 100MB 제한 초과 파일
+*.zip
+
+__pycache__/
+*.pyc
+.DS_Store
+*.compressed.bak
