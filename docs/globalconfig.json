@@ -1,0 +1,70 @@
+{
+  "API_URL": "",
+  "UPLOAD_URL": "",
+  "ALLOW_LOGGING": "false",
+  "GA_TRACKING_ID": "",
+  "DEV": "false",
+  "YOUTUBE_EMBED_URL": "https://www.youtube.com/watch?v=-2wPEKxgVmk",
+  "YOUTUBE_PLAYLIST": [
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=yovROyGdCao&list=PLWoZq_Pf0oIxHFpQn-mYjS8oL8bI7Brvn&ab_channel=HyundaiNVirtualCup",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/yovROyGdCao/maxresdefault.jpg?v=673cc3d8",
+      "description": " Hyundai N Virtual Cup | USA Regional Qualification Day 1"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=-8tNIA2qkxI&list=PLWoZq_Pf0oIxHFpQn-mYjS8oL8bI7Brvn&index=2&ab_channel=HyundaiNVirtualCup",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/-8tNIA2qkxI/maxresdefault.jpg?v=673cc205",
+      "description": " Hyundai N Virtual Cup | EU Regional Qualification Day 1"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=SNsD_ZAIM1o",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/SNsD_ZAIM1o/maxresdefault.jpg?v=67455fae",
+      "description": " Hyundai N Virtual Cup | China Regional Qualification Day 1"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=g9TKoT4MI2Y",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/g9TKoT4MI2Y/maxresdefault.jpg?v=67455e6c",
+      "description": " Hyundai N Virtual Cup | Korea Regional Qualification Day 1"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=WIlPrOVNbhk&list=PLWoZq_Pf0oIxHFpQn-mYjS8oL8bI7Brvn&index=2",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/WIlPrOVNbhk/maxresdefault.jpg?v=6740f4f8",
+      "description": " Hyundai N Virtual Cup | EU Regional Qualification Day 2"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=YPN10kL8jzQ&list=PLWoZq_Pf0oIxHFpQn-mYjS8oL8bI7Brvn&index=1",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/YPN10kL8jzQ/maxresdefault.jpg?v=6740f64e",
+      "description": " Hyundai N Virtual Cup | USA Regional Qualification Day 2"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=cTM1gqdM_lQ",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/cTM1gqdM_lQ/maxresdefault.jpg?v=67455fae",
+      "description": " Hyundai N Virtual Cup | China Regional Qualification Day 2"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=8rN8mRe1y_g",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/8rN8mRe1y_g/maxresdefault.jpg?v=67455e6c",
+      "description": " Hyundai N Virtual Cup | Korea Regional Qualification Day 2"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=ezS6hJEVNQ4&list=PLWoZq_Pf0oIwncM0iDpATLOFSpHRvGWQ4&index=2",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/ezS6hJEVNQ4/maxresdefault.jpg",
+      "description": "Hyundai N Virtual Cup | Europe Regional Semi-final"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=-TFtL2kkYNM",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/-TFtL2kkYNM/maxresdefault_live.jpg",
+      "description": "Hyundai N Virtual Cup | USA Regional Semi-final"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=1zPiRg9I5Ys",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/1zPiRg9I5Ys/maxresdefault_live.jpg",
+      "description": "Hyundai N Virtual Cup | Korea Regional Semi-final"
+    },
+    {
+      "youtubeStreamUrl": "https://www.youtube.com/watch?v=vHesMhIZrGs",
+      "youtubeThumbnailUrl": "https://i.ytimg.com/vi/vHesMhIZrGs/maxresdefault_live.jpg",
+      "description": "Hyundai N Virtual Cup | China Regional Semi-final"
+    }
+  ]
+}
