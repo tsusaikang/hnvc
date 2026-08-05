@@ -70,6 +70,33 @@ def find_matching(src: str, start: int) -> int:
     return -1
 
 
+def patch_router_dom_chunk(assets: Path) -> bool:
+    """
+    빌드 당시 basename 을 쓴 적이 없어, 번들러가
+        function Ie(e,r){return ae({basename:void 0, ... routes:e ...})}
+    처럼 옵션 인자 r 을 통째로 죽여 놨다.
+    (createBrowserRouter 의 두 번째 인자가 무시된다)
+    그 자리에서 r 을 다시 살려 준다.
+    """
+    pat = re.compile(
+        r"(function\s+[A-Za-z_$][\w$]*\(\s*([A-Za-z_$][\w$]*)\s*,\s*"
+        r"([A-Za-z_$][\w$]*)\s*\)\s*\{\s*return\s+[A-Za-z_$][\w$]*\(\{)basename:void 0"
+    )
+    done = False
+    for js in assets.glob("npm.react-router-dom-*.js"):
+        src = js.read_text(encoding="utf-8")
+        if "__HNVC_ROUTEROPTS__" in src:
+            continue
+        new, n = pat.subn(
+            lambda m: f"{m.group(1)}basename:({m.group(3)}&&{m.group(3)}.basename)"
+                      f"||void 0/*__HNVC_ROUTEROPTS__*/",
+            src, count=1)
+        if n:
+            js.write_text(new, encoding="utf-8")
+            done = True
+    return done
+
+
 def patch_router_basename(js_path: Path, base: str) -> bool:
     """createBrowserRouter(routes) → createBrowserRouter(routes, {basename})"""
     src = js_path.read_text(encoding="utf-8")
@@ -351,6 +378,8 @@ def main() -> int:
         if js.is_file() and patch_router_basename(js, base):
             ok = True
             log(f"  [2/5] 라우터 basename 주입 → {js.name}")
+    if patch_router_dom_chunk(out / "assets"):
+        log("        react-router-dom 옵션 인자 복원")
     if not ok:
         log("  [2/5] 라우터 basename 주입 생략")
 
