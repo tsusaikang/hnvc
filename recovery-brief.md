@@ -1,6 +1,6 @@
 # A Working Replica of the Hyundai N Virtual Cup Site
 
-*4 August 2026*
+*4 August 2026* · https://tsusaikang.github.io/hnvc/
 
 ---
 
@@ -16,50 +16,34 @@ Not a folder of recovered files. **The actual site, working, in a browser.**
 
 Because a folder of 588 files tells you nothing about what you actually have.
 
-A site tells you immediately. **Click through it: whatever renders is data we've secured. Whatever comes up empty is data still missing.** No spreadsheet, no inventory, no cross-checking. You just look.
+A site tells you immediately. **Click through it: whatever renders is data we've secured. Whatever comes up empty is data still missing.** No inventory list, no cross-checking. You just look.
 
 **Renders — we have this**
 
 - Home, series overview, formats, terms, privacy policy
-- Photo gallery — **423 images**: 294 from the World Final at full resolution (7008 × 4672, straight off the camera), 129 from the ADAC Sim Racing Expo
-- News articles, banners, official regulations PDF, the Elantra N TC car mod
+- Photo gallery — **423 images**: 294 from the World Final at full resolution, straight off the camera (7008 × 4672), and 129 from the ADAC Sim Racing Expo
+- News articles, banners, the official regulations PDF, the Elantra N TC car mod
 - The original design, fonts and multilingual text, exactly as it was
 
-**Empty — we don't have this, and can't get it from the archive**
+**Empty — we don't have this, and the archive can't give it to us**
 
 - Login
 - Leaderboards
 - Participant lists, lap times, race results
 
-That last group all sat behind a login. No crawler could ever reach it, so no archive has it. It exists only on the backend server that stopped responding — recovering it needs the hosting account or a backup from whoever operated the platform.
+That last group all sat behind a login, so no archive ever captured it. It exists only on the backend server that stopped responding. Recovering it needs the hosting account, or a backup from whoever operated the platform.
 
-The tournament record we *did* recover is a good illustration: it has the complete configuration — stages, tracks, weather, damage settings, eligible cars — but the participant array is empty. You can see exactly where the line falls.
+The tournament record we *did* recover shows exactly where the line falls: the full setup is there — stages, tracks, weather, damage settings, eligible cars — but the participant list is empty.
 
-### How it runs
+### A note on access
 
-The original site is a React application that fetched everything from a backend that no longer answers. So:
-
-- the original frontend runs untouched
-- a small piece of JavaScript intercepts the calls that used to go to the dead backend and answers them from the archived data
-- the photos are served from the recovered files
-
-It's deployed as a private site. Nothing is public.
+The replica is hosted publicly, on my own GitHub account, as a restoration copy of a site we are working to recover. It is not a re-launch and it is not presented as the live service.
 
 ### The part worth noticing
 
-Everything above — pulling the archive, writing the recovery tooling, rebuilding the site, deploying it — was done **in one working session, by one person, working with an AI.**
+All of this — pulling the archive, rebuilding the site, putting it online — was done **in a single day, by one person working with an AI.**
 
-The tooling is four small Python files. No team, no infrastructure, no budget.
-
-And the genuinely hard parts turned out to be the fast parts:
-
-- reading compiled, minified production JavaScript to find every API endpoint the site had used
-- discovering that the bundler had stripped out the router option we needed, and patching the compiled code to put it back
-- writing a browser-side stand-in for an API that no longer exists
-
-Two years ago, "let's rebuild the dead site ourselves from web archives so we can see what we've got" is not a sentence anyone would have said out loud. It would have been scoped as a project, staffed, and quoted. **We did it while waiting for a reply to an email.**
-
-That's the real finding here. Not the files — the fact that going and finding out for yourself now costs almost nothing.
+Anyone who has ever commissioned a website knows what rebuilding one normally costs in time and people. That gap is the point. We did this while still waiting for a reply to an email.
 
 ---
 
@@ -80,7 +64,7 @@ That's the real finding here. Not the files — the fact that going and finding 
 **뜨는 것 — 확보한 것**
 
 - 메인, 시리즈 개요, 포맷, 이용약관, 개인정보처리방침
-- 사진 갤러리 **423장**: 월드파이널 294장은 원본 해상도(7008 × 4672, 카메라에서 바로 나온 것), ADAC Sim Racing Expo 129장
+- 사진 갤러리 **423장**: 월드파이널 294장은 카메라에서 바로 나온 원본 해상도(7008 × 4672), ADAC Sim Racing Expo 129장
 - 뉴스 기사, 배너, 공식 규정 PDF, Elantra N TC 차량 모드
 - 원본 디자인·폰트·다국어 텍스트 그대로
 
@@ -90,32 +74,16 @@ That's the real finding here. Not the files — the fact that going and finding 
 - 리더보드
 - 참가자 명단, 랩타임, 경기 결과
 
-마지막 묶음은 전부 로그인 뒤에 있던 것입니다. 어떤 크롤러도 도달할 수 없었으니 어떤 아카이브에도 없습니다. 응답을 멈춘 백엔드 서버에만 있고, 되찾으려면 호스팅 계정이나 운영 주체의 백업이 필요합니다.
+마지막 묶음은 전부 로그인 뒤에 있던 것이라 어떤 아카이브에도 남지 않았습니다. 응답을 멈춘 백엔드 서버에만 있고, 되찾으려면 호스팅 계정이나 운영 주체의 백업이 필요합니다.
 
-회수된 대회 레코드가 그 경계를 잘 보여줍니다. 구성 정보는 전부 있습니다 — 스테이지, 트랙, 날씨, 데미지 설정, 출전 차량. 그런데 참가자 배열은 비어 있습니다. 선이 어디 그어져 있는지가 그대로 보입니다.
+회수된 대회 레코드가 그 경계를 정확히 보여줍니다. 구성은 전부 있습니다 — 스테이지, 트랙, 날씨, 데미지 설정, 출전 차량. 그런데 참가자 명단만 비어 있습니다.
 
-### 어떻게 돌아가나
+### 접근에 대해
 
-원본 사이트는 React 애플리케이션이고, 모든 데이터를 지금은 응답하지 않는 백엔드에서 받아왔습니다. 그래서:
-
-- 원본 프런트엔드는 손대지 않고 그대로 돌리고
-- 작은 자바스크립트가, 죽은 백엔드로 가던 요청을 가로채 아카이브 데이터로 응답하고
-- 사진은 회수한 파일에서 나갑니다
-
-비공개로 배포돼 있습니다. 공개된 것은 없습니다.
+복제본은 제 개인 GitHub 계정에 공개로 올려 두었습니다. 복구 작업 중인 사이트의 복원본이며, 재오픈도 아니고 정식 서비스로 내세우는 것도 아닙니다.
 
 ### 짚어둘 만한 부분
 
-위의 전부 — 아카이브 회수, 도구 작성, 사이트 재구성, 배포까지 — 를 **한 사람이 AI와 함께 한 세션 만에** 했습니다.
+위의 전부 — 아카이브 회수, 사이트 재구성, 온라인 배포까지 — 를 **한 사람이 AI와 함께 하루 만에** 했습니다.
 
-도구는 파이썬 파일 네 개가 전부입니다. 팀도, 인프라도, 예산도 없었습니다.
-
-그리고 정작 어려운 부분이 가장 빨랐습니다.
-
-- 컴파일·압축된 운영 자바스크립트를 읽어 사이트가 쓰던 API 엔드포인트를 전부 찾아낸 것
-- 번들러가 우리에게 필요한 라우터 옵션을 통째로 제거해 버린 걸 발견하고, 컴파일된 코드를 패치해 되살린 것
-- 더 이상 존재하지 않는 API를 브라우저 안에서 대신하는 코드를 쓴 것
-
-2년 전이었다면 "죽은 사이트를 웹 아카이브로 직접 복원해서 우리가 뭘 가졌는지 확인해 보자"는 말은 입 밖에 내지도 않았을 겁니다. 프로젝트로 잡고, 사람 붙이고, 견적을 받았을 일입니다. **우리는 메일 답장을 기다리는 동안 끝냈습니다.**
-
-이게 진짜 소득입니다. 파일이 아니라, **직접 알아보는 비용이 이제 거의 0에 가까워졌다**는 사실이요.
+웹사이트를 한 번이라도 발주해 본 사람은 이걸 다시 만드는 데 원래 시간과 인력이 얼마나 드는지 압니다. 그 격차가 요점입니다. 우리는 메일 답장을 기다리는 동안 이걸 끝냈습니다.
